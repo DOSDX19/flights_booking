@@ -1,0 +1,21 @@
+{% extends 'store/main.html'%}
+{%load static%}
+
+{% block content%}
+ <div class="row">
+    {% for flight in flights %}
+    <div class="col-lg-4">
+        <img class = "thumbnail" src="{{flight.image_url}}" alt="{{flight.name}}">
+        <div class="box-element product">
+            <h6><strong>{{flight.name}}</strong></h6>
+            <hr>
+            <a href="{% url 'flight-detail' flight.id %}" class="btn btn-outline-success">عرض</a>
+            <button data-product="{{flight.id}}" data-action="add" class="btn btn-outline-secondary add-btn update-cart">أضف الي السلة</button>
+            <h4 style="display: inline-block; float: left;">${{ flight.price|floatformat:2}}</h4>
+
+        </div>
+
+    </div>
+    {% endfor %}
+    
+{%endblock content%}

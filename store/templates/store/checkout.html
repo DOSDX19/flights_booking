@@ -16,16 +16,16 @@
                 </div>
                 <div id="shipping-info">
                     <hr>
-						<p>Shipping Information:</p>
+						<p>خدمة التوصيل:</p>
 						<hr>
 						<div class="form-field">
-							<input class="form-control" type="text" name="address" placeholder="Address..">
+							<input class="form-control" type="text" name="address" placeholder="العنوان..">
 						</div>
 						<div class="form-field">
-							<input class="form-control" type="text" name="city" placeholder="City..">
+							<input class="form-control" type="text" name="city" placeholder="المدينة..">
 						</div>
 						<div class="form-field">
-							<input class="form-control" type="text" name="state" placeholder="State..">
+							<input class="form-control" type="text" name="state" placeholder="الولاية..">
 						</div>
 						<div class="form-field">
 							<input class="form-control" type="text" name="zipcode" placeholder="Zip code..">
@@ -35,7 +35,7 @@
 						</div>
                 </div>
                 <hr>
-                <input type="submit" id="form-button" class="btn btn-success btn-block" value="Continue">
+                <input type="submit" id="form-button" class="btn btn-success btn-block" value="تــابع">
             </form>
         </div>
         <br>
@@ -46,20 +46,20 @@
     </div>
     <div class="col-lg-6">
         <div class="box-element">
-            <a class="btn btn-outline-dark" href="{% url 'cart' %}">&#x2190; Back to cart</a>
+            <a class="btn btn-outline-dark" href="{% url 'summary' %}">&#x2190; الرجــوع الـي الــسلة</a>
             <hr>
-            <h3>Order summary</h3>
+            <h3>قـائـمة الـطلبـات</h3>
             <hr>
             {% for item in items%}
             <div class="cart-row">
-                <div style="flex:2"><img class="row-image" src="{{item.product.image_url}}" alt="{{item.product.name}}"></div>
-                <div style="flex:2"><p>{{item.product.name}}</p></div>
-                <div style="flex:1"><p>${{item.product.price|floatformat:2}}</p></div>
+                <div style="flex:2"><img class="row-image" src="{{item.flight.image_url}}" alt="{{item.flight.name}}"></div>
+                <div style="flex:2"><p>{{item.flight.name}}</p></div>
+                <div style="flex:1"><p>${{item.flight.price|floatformat:2}}</p></div>
                 <div style="flex:1"><p>{{item.quantity}}</p></div>
             </div>
             {% endfor %}
-            <h5>Items: {{order.get_cart_items}}</h5>
-            <h5>Total: ${{order.get_cart_total|floatformat:2}}</h5>
+            <h5>الأصناف: {{order.get_cart_items}}</h5>
+            <h5>المجموع: ${{order.get_cart_total|floatformat:2}}</h5>
         </div>
     </div>
 </div>
@@ -137,7 +137,7 @@
         .then((data) => {
             console.log('Success: ', data);
             alert('Transaction completed');
-            window.location.href = "{% url 'store' %}"
+            window.location.href = "{% url 'flights' %}"
         })
     
         console.log('Done!')

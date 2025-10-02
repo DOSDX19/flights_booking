@@ -1,0 +1,54 @@
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>uHost Signup</title>
+    <link rel="shortcut icon" href="{% static 'acount/images/favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'acount/shared.css' %}">
+    <link rel="stylesheet" href="{% static 'acount/signup.css' %}">
+</head>
+
+<body>
+    {% for message in messages %}
+        {{message}}
+    {% endfor %}
+    {% include 'acount/include/header.html' %}
+    <main class="signup-page" >
+        
+        <h1 class="signup-title">Awesome! Let's dive right in!</h1>
+
+        <form method="POST" action="{% url 'signin' %}" class="signup-form">
+            {% csrf_token %}
+
+            <label for="username"> Username</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="pass1" required>
+
+            <button type="submit" class="button">Sign In</button>
+
+        </form>
+    </main>
+    <footer class="main-footer">
+        <nav>
+            <ul class="main-footer__links">
+                <li class="main-footer__link">
+                    <a href="#">Support</a>
+                </li>
+                <li class="main-footer__link">
+                    <a href="#">Terms of Use</a>
+                </li>
+            </ul>
+        </nav>
+    </footer>
+    <script src="../shared.js"></script>
+</body>
+
+</html>

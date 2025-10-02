@@ -2,13 +2,13 @@ from django.shortcuts import render
 from django.http import JsonResponse
 import json
 import datetime
-from . models import Customer, Product, Order, OrderItem, ShippingAddress
-# Create your views here.
+from . models import Traveller, Flight, Order, OrderItem
+from django.views.generic import DetailView
 
-def store(request):
+def flights(request):
     if request.user.is_authenticated:
-        customer = request.user.customer
-        order, created = Order.objects.get_or_create(customer=customer, complete=False)
+        traveller = request.user.traveller
+        order, created = Order.objects.get_or_create(traveller=traveller, complete=False)
         items = order.orderitem_set.all()
         cart_items = order.get_cart_items
     else:
@@ -16,15 +16,15 @@ def store(request):
         order = {'get_cart_items':0, 'get_cart_total': 0, 'shipping':False}
         cart_items = order['get_cart_total']
 
-    products = Product.objects.all()
-    context = {'products' : products, 'cart_items': cart_items}
-    return render(request, "store/store.html", context)
+    flights = Flight.objects.all()
+    context = {'flights' : flights, 'cart_items': cart_items}
+    return render(request, "store/flights.html", context)
 
 
-def cart(request):
+def summary(request):
     if request.user.is_authenticated:
-        customer = request.user.customer
-        order, created = Order.objects.get_or_create(customer=customer, complete=False)
+        traveller = request.user.traveller
+        order, created = Order.objects.get_or_create(traveller=traveller, complete=False)
         items = order.orderitem_set.all()
         cart_items = order.get_cart_items
     else:
@@ -32,13 +32,13 @@ def cart(request):
         order = {'get_cart_items':0, 'get_cart_total': 0}
         cart_items = order['get_cart_total']
     context = {'items': items, 'order':order, 'cart_items': cart_items, 'shipping':False}
-    return render(request, "store/cart.html", context)
+    return render(request, "store/summary.html", context)
 
 
 def checkout(request):
     if request.user.is_authenticated:
-        customer = request.user.customer
-        order, created = Order.objects.get_or_create(customer=customer, complete=False)
+        traveller = request.user.traveller
+        order, created = Order.objects.get_or_create(traveller=traveller, complete=False)
         items = order.orderitem_set.all()
         cart_items = order.get_cart_items
     else:
@@ -51,15 +51,15 @@ def checkout(request):
 
 def update_item(request):
     data = json.loads(request.body)
-    product_id = data['productId']
+    flight_id = data['productId']
     action = data['action']
-    print(product_id)
+    print(flight_id)
     print(action)
     
-    customer = request.user.customer
-    product = Product.objects.get(id=product_id)
-    order, created = Order.objects.get_or_create(customer=customer, complete=False)
-    order_item, created = OrderItem.objects.get_or_create(order=order, product=product)
+    traveller = request.user.traveller
+    flight = Flight.objects.get(id=flight_id)
+    order, created = Order.objects.get_or_create(traveller=traveller, complete=False)
+    order_item, created = OrderItem.objects.get_or_create(order=order, flight=flight)
 
     if action == 'add':
         order_item.quantity += 1
@@ -79,8 +79,8 @@ def process_order(request):
     data = json.loads(request.body)
 
     if request.user.is_authenticated:
-        customer = request.user.customer
-        order, created = Order.objects.get_or_create(customer=customer, complete=False)
+        traveller = request.user.traveller
+        order, created = Order.objects.get_or_create(traveller=traveller, complete=False)
         total = float(data['form']['total'])
         order.transaction_id = transaction_id
 
@@ -90,7 +90,7 @@ def process_order(request):
 
         if order.shipping == True:
             ShippingAddress.objects.create(
-                customer=customer,
+                traveller=traveller,
                 order=order,
                 address=data['shipping']['address'],
                 city=data['shipping']['city'],
@@ -100,3 +100,8 @@ def process_order(request):
 
     else: print('User is not logged in')
     return JsonResponse('Payment completed!..',safe=False)
+
+class FlightDetail(DetailView):
+    template_name = "store/flight_detail.html"
+    model = Flight
+    context_object_name = "flight"

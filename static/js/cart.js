@@ -2,7 +2,7 @@ var updateBtns = document.getElementsByClassName('update-cart');
 for (i = 0; i <= updateBtns.length; i++){
     updateBtns[i].addEventListener('click', function(){
         productId = this.dataset.product
-        action = this.dataset.action
+        action = this.dataset.action 
         console.log("Product id: ", productId, "Action: ", action)
 
         console.log("USER: ", user)
@@ -18,10 +18,11 @@ function updateUserOrder(productId, action) {
     console.log("User is authenticated, sending data ...") 
 
     var url = '/update-item/';
+
     fetch(url, {
         method : 'POST',
         headers: {
-            'Content-Type': 'application/json',
+            'Content-Type': 'application-json',
             'X-CSRFToken': csrftoken,
         },
         body: JSON.stringify({'productId': productId, 'action': action})
